@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Três Alertas Vivo · tres-alertas-vivo</title>
+<meta name="description" content="Dashboard completo que cruza calor, baixa umidade e tempestade por lugar e validade, com filtros, séries, ranking, mapa esquemático e tabela exportável.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topo">
+<span class="selo-tipo">BI & Dashboards</span>
+<h1>Três Alertas Vivo</h1>
+<p>Dashboard completo que cruza calor, baixa umidade e tempestade por lugar e validade, com filtros, séries, ranking, mapa esquemático e tabela exportável.</p>
+<p><strong>A dor:</strong> Em 26/12/2026 seis estados estavam sob calor, baixa umidade e tempestade ao mesmo tempo, com validades diferentes por aviso.</p>
+</header>
+<main class="grade">
+<section class="cartao" aria-label="Filtros do dashboard">
+ <h2>Filtros que cruzam todas as visões</h2>
+ <div class="filtros">
+  <div><label for="f-busca">Buscar</label><input id="f-busca" type="search"></div>
+  <div><label for="f-categoria">Categoria</label><select id="f-categoria"></select></div>
+  <div><label for="f-minimo">Valor mínimo</label>
+  <input id="f-minimo" type="number" value="0" step="any"></div>
+  <div><label for="f-arquivo">Importar CSV (nome,categoria,valor)</label>
+  <input id="f-arquivo" type="file" accept=".csv,text/csv"></div>
+ </div>
+ <p id="erro-importacao" class="erro" role="alert"></p>
+ <p id="carregando">Carregando o painel...</p>
+ <button class="acao" id="btn-exportar" type="button">Exportar recorte em CSV</button>
+ <p id="perf" aria-live="polite"></p>
+</section>
+<section aria-label="Indicadores"><div class="kpis" id="kpis"></div></section>
+<nav class="abas" role="tablist" aria-label="Visões do dashboard">
+ <button role="tab" aria-selected="true" data-aba="visao">Visão e mapa</button>
+ <button role="tab" aria-selected="false" data-aba="series">Séries e distribuição</button>
+ <button role="tab" aria-selected="false" data-aba="tabela">Tabela detalhada</button>
+ <button role="tab" aria-selected="false" data-aba="metodo">Metodologia e qualidade</button>
+</nav>
+<section class="cartao" data-painel="visao">
+ <h2>Ranking e mapa esquemático</h2>
+ <p>Clique numa barra ou num bloco do mapa para abrir o detalhe.</p>
+ <div id="grafico-ranking"></div><h3>Mapa por blocos</h3>
+ <div class="mapa" id="mapa"></div>
+ <div id="detalhe" class="resultado" aria-live="polite"></div>
+</section>
+<section class="cartao" data-painel="series" hidden>
+ <h2>Série temporal agregada</h2><div id="grafico-serie"></div>
+ <h2>Distribuição por faixa</h2><div id="grafico-distribuicao"></div>
+</section>
+<section class="cartao" data-painel="tabela" hidden>
+ <h2>Tabela ordenável e exportável</h2><p id="estado-tabela"></p>
+ <div class="rolagem"><table><thead><tr>
+ <th data-campo="nome">Nome</th><th data-campo="categoria">Categoria</th>
+ <th data-campo="valor">avisos simultâneos</th>
+ <th data-campo="validade">Validade ou contexto</th></tr></thead>
+ <tbody id="corpo-tabela"></tbody></table></div>
+</section>
+<section class="cartao" data-painel="metodo" hidden>
+ <h2>Metodologia, qualidade e frescor</h2>
+ <p>Recorte por UF é demonstrativo para operar o cruzamento e deve ser substituído pela exportação oficial do INMET; os agregados da fonte estão nos KPIs com data. Importe CSV com nome,categoria,valor.</p>
+ <p>Fonte declarada: INMET, avisos vigentes em 26/12/2026: calor até 28/12 às 18h em 2.257 municípios, 16 estados e DF; umidade de 20% a 30% até 28/12 às 22h; tempestades no Sul, conforme análise de 26/12/2026.</p>
+ <p>Dados conferidos em 31/12/2026, validade de revisão até 2027-02-28.
+ Campo não divulgado aparece como não divulgado, nunca como zero inventado.
+ Estados vazio, erro de importação e carregamento estão implementados.</p>
+</section>
+<section class="cartao"><h2>Faixa de intensidade</h2><canvas id="faixa" width="640" height="80" aria-label="Faixa de intensidade dos avisos"></canvas></section></main>
+<footer>
+<p>tres-alertas-vivo · código aberto MIT · feito no Brasil, em português do Brasil.
+Cybersecurity e IA Aplicada com fonte, data e recorte declarado.</p>
+<p><a href="https://github.com/ManoelVictorD/tres-alertas-vivo">Código e documentação no GitHub</a></p>
+</footer>
+<script src="assets/dashboard.js" defer></script>
+</body>
+</html>

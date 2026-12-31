@@ -1,0 +1,23 @@
+[project]
+name = "tres-alertas-vivo"
+version = "1.0.0"
+description = "Dashboard completo que cruza calor, baixa umidade e tempestade por lugar e validade, com filtros, séries, ranking, mapa esquemático e tabela exportável."
+requires-python = ">=3.12"
+license = {text = "MIT"}
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+omit = ["src/desktop.py", "src/api.py", "src/cli.py", "src/analise.py"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true

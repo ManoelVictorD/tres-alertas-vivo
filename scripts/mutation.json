@@ -1,0 +1,5 @@
+{
+  "arquivo": "tres_alertas.py",
+  "de": "len(t) == 3",
+  "para": "len(t) == 2"
+}
