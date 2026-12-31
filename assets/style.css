@@ -49,3 +49,7 @@ th{cursor:pointer}tbody tr{cursor:pointer}tbody tr:hover{background:var(--linha)
 @media(max-width:640px){.barra{grid-template-columns:6rem 1fr 2.4rem}h1{font-size:2.1rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 body{font-size:16px} .cartao{padding:1.12rem} .grade{gap:1.01rem;padding-top:0.77rem} h1{font-size:clamp(1.84rem,6vw,3.21rem)} .topo{padding-top:1.53rem}
+.grade{align-items:start}
+.abas{align-self:start}
+.abas button{height:auto;flex:0 1 auto}
+canvas,svg{max-width:100%;height:auto}
