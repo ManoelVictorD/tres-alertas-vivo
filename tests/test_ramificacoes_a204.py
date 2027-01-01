@@ -4,6 +4,7 @@ Cada transferencia de controle da decisao exercitada dos dois lados:
 lista vazia, tipo fora do recorte, lugar triplo, duplo e simples.
 Exercitar ramificacao mede alcance do teste, nao prova correcao.
 """
+
 from pathlib import Path
 
 from src.tres_alertas import avaliar
@@ -25,14 +26,18 @@ def test_tipo_fora_do_recorte_recusa_o_lote():
 
 
 def test_lugar_triplo_duplo_e_simples_no_ranking():
-    r = avaliar({"alertas": [
-        {"tipo": "calor", "lugar": "Vale", "municipios": 10},
-        {"tipo": "umidade", "lugar": "Vale", "municipios": 5},
-        {"tipo": "tempestade", "lugar": "Vale"},
-        {"tipo": "calor", "lugar": "Serra", "municipios": 3},
-        {"tipo": "umidade", "lugar": "Serra"},
-        {"tipo": "tempestade", "lugar": "Costa"},
-    ]})
+    r = avaliar(
+        {
+            "alertas": [
+                {"tipo": "calor", "lugar": "Vale", "municipios": 10},
+                {"tipo": "umidade", "lugar": "Vale", "municipios": 5},
+                {"tipo": "tempestade", "lugar": "Vale"},
+                {"tipo": "calor", "lugar": "Serra", "municipios": 3},
+                {"tipo": "umidade", "lugar": "Serra"},
+                {"tipo": "tempestade", "lugar": "Costa"},
+            ]
+        }
+    )
     assert r["ok"] is True
     assert r["triplos"] == ["Vale"]
     assert r["duplos"] == ["Serra"]
