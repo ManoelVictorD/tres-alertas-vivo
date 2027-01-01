@@ -45,7 +45,7 @@ def main() -> int:
     relatorio = {"arquivo": "data/alertas.csv", "linhas": len(linhas),
                  "colunas": campos, "problemas": problemas,
                  "conferido_em": datetime.datetime.now(
-                     datetime.timezone.utc).isoformat()}
+                     datetime.UTC).isoformat()}
     destino = RAIZ / "reports"
     destino.mkdir(exist_ok=True)
     (destino / "contrato-dados.json").write_text(

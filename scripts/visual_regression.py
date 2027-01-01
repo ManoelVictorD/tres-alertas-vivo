@@ -1,5 +1,5 @@
 """Regressão visual com baseline versionada (A85/A94): screenshot do
-dashboard em desktop 1440, tablet 768 e mobile 390, comparado pixel a
+dashboard em desktop 1440, tablet 834 e mobile 390, comparado pixel a
 pixel com tests/visual-baselines/*.png. Atualizar baseline:
 python scripts/visual_regression.py --atualizar (só com revisão
 visual registrada, nunca cego no CI). Também reprova overflow
@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BASELINES = RAIZ / "tests" / "visual-baselines"
-VIEWPORTS = [("desktop", 1440, 900), ("tablet", 768, 1024), ("mobile", 390, 844)]
+VIEWPORTS = [("desktop", 1440, 900), ("tablet", 834, 1112), ("mobile", 390, 844)]
 # Rasterização de fonte difere entre máquinas: no CI a tolerância é
 # 2% de pixels diferentes; localmente 10% cobre só a rasterização.
 MAX_DIFF = 0.02 if os.environ.get("CI") else 0.10
@@ -39,9 +39,9 @@ def main() -> int:
                 viewport={"width": largura, "height": altura},
                 reduced_motion="reduce")
             erros = []
-            pagina.on("console", lambda m: erros.append(m.text)
+            pagina.on("console", lambda m, erros=erros: erros.append(m.text)
                       if m.type == "error" else None)
-            pagina.on("pageerror", lambda e: erros.append(str(e)))
+            pagina.on("pageerror", lambda e, erros=erros: erros.append(str(e)))
             pagina.goto((RAIZ / "index.html").as_uri())
             pagina.wait_for_timeout(600)
             # Estado carregando precisa ter resolvido após a renderização.
@@ -56,7 +56,7 @@ def main() -> int:
             if erros:
                 falhas.append(f"{nome}: console com erro {erros}")
             atual_path = BASELINES / f"atual-{nome}.png"
-            pagina.screenshot(path=str(atual_path))
+            pagina.screenshot(path=str(atual_path), full_page=True)
             pagina.close()
             baseline_path = BASELINES / f"dashboard-{nome}.png"
             if atualizar:
