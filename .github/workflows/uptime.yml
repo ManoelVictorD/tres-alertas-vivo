@@ -1,0 +1,40 @@
+# Uptime do dashboard no Pages (A28), gratuito e sem serviço externo:
+# de hora em hora confere a página, o script do dashboard e o
+# security.txt ao vivo. Falha abre issue única de alerta para o dono.
+name: Monitoramento (uptime)
+on:
+  schedule:
+    - cron: "27 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  issues: write
+jobs:
+  uptime:
+    name: uptime
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Página do dashboard responde com o título certo
+        run: |
+          html=$(curl -sf --max-time 15 https://manoelvictord.github.io/tres-alertas-vivo/)
+          echo "$html" | grep -q "Três Alertas Vivo" || { echo "título ausente no HTML ao vivo"; exit 1; }
+          echo "$html" | grep -q "assets/dashboard.js" || { echo "dashboard.js não referenciado"; exit 1; }
+      - name: Script e security.txt ao vivo
+        run: |
+          curl -sf --max-time 15 https://manoelvictord.github.io/tres-alertas-vivo/assets/dashboard.js | grep -q "serieSvg" || { echo "série do dashboard ausente ao vivo"; exit 1; }
+          curl -sf --max-time 15 https://manoelvictord.github.io/tres-alertas-vivo/.well-known/security.txt | grep -q "^Contact:" || { echo "security.txt sem Contact ao vivo"; exit 1; }
+          echo "uptime OK: página, dashboard e security.txt vivos"
+      - name: Abrir issue de alerta se ainda não houver
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          titulo="Monitoramento: tres-alertas-vivo fora do ar"
+          abertas=$(gh issue list --repo "$GITHUB_REPOSITORY" --search "$titulo in:title state:open" --json number --jq length)
+          if [ "$abertas" = "0" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$titulo" --body "O uptime horário do dashboard falhou. Ver o run em Actions e o workflow Deploy Pages. Fechar quando o site voltar."
+          fi

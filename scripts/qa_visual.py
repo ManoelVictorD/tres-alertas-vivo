@@ -31,6 +31,17 @@ def main() -> int:
             assert sem_rotulo == 0, f"campo sem rótulo em {nome}: {sem_rotulo}"
             titulo = pagina.title()
             assert titulo, "página sem título"
+            # Estado carregando resolvido e estado vazio com próxima ação.
+            assert pagina.evaluate(
+                "document.getElementById('carregando').hidden"), \
+                f"carregando não resolveu em {nome}"
+            pagina.fill("#f-busca", "zzz-sem-resultado")
+            pagina.wait_for_timeout(200)
+            vazio = pagina.evaluate(
+                "document.getElementById('estado-tabela').textContent")
+            assert "Nenhum registro" in vazio, f"estado vazio ausente em {nome}"
+            pagina.fill("#f-busca", "")
+            pagina.wait_for_timeout(200)
             pagina.screenshot(path=str(SAIDA / f"{nome}.png"), full_page=True)
             pagina.close()
         navegador.close()

@@ -1,1 +1,13 @@
+# CODEOWNERS do dashboard de três alertas: quem revisa o quê.
+# Workflows são superfície de segurança (A34): mudança neles passa pelo dono.
+/.github/workflows/ @ManoelVictorD
+# Caminhos de agente e IDE (A70): plantio futuro exige revisão do dono.
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
+/.github/actions/ @ManoelVictorD
+# Núcleo de cruzamento e dados do recorte: revisão do dono.
+/src/ @ManoelVictorD
+/data/ @ManoelVictorD
 * @ManoelVictorD

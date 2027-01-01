@@ -9,8 +9,14 @@ jobs:
   canario:
     name: canary-trava
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Canário presente e idêntico, sem acessar a URL
-        run: python scripts/canary_check.py
+        with:
+          persist-credentials: false
+      - name: Canário https presente e idêntico, sem acessar a URL
+        run: |
+          padrao='https://([a-z0-9-]+\.)?canarytokens\.[a-z]+/'
+          grep -Eq "$padrao" README.md || { echo "canário https ausente no README"; exit 1; }
+          grep -Eq "$padrao" THREAT-MODEL.md || { echo "canário https ausente no THREAT-MODEL"; exit 1; }
+          python3 scripts/canary_check.py

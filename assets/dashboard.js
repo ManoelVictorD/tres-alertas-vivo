@@ -36,7 +36,6 @@ function barras(lista, alvo, campo){
   const max=Math.max(...lista.map(d=>d[campo]||d.valor),1);
   for(const d of lista.slice(0,12)){
     const linha=el("button",null,"barra"); linha.type="button";
-    linha.setAttribute("aria-label","Detalhar "+d.nome);
     const nome=el("span",d.nome,"barra-nome");
     const trilho=el("span",null,"trilho");
     const preenche=el("span",null,"preenche");

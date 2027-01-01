@@ -4,7 +4,7 @@ import re
 import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-PADRAO = re.compile(r"https?://canarytokens\.[a-z]+/[^\s)]+")
+PADRAO = re.compile(r"https://(?:[a-z0-9-]+\.)?canarytokens\.[a-z]+/[^\s)\]<>\"\']+")
 
 
 def main() -> int:

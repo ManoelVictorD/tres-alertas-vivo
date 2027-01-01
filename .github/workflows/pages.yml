@@ -25,9 +25,12 @@ jobs:
           cp assets/style.css _site/assets/
           cp assets/*.js _site/assets/ 2>/dev/null || true
           cp manifest.webmanifest sw.js _site/ 2>/dev/null || true
+          mkdir -p _site/.well-known
+          cp .well-known/security.txt _site/.well-known/security.txt
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
+          include-hidden-files: true
   deploy:
     name: deploy
     needs: build
